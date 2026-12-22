@@ -4,7 +4,6 @@ import os
 import time
 import struct
 import wave
-import winsound
 import subprocess
 import tkinter as tk
 from tkinter import ttk
@@ -77,9 +76,15 @@ class _WinMMStreamer:
             return
         if not self.is_win:
             import threading
-            fmt = "u8" if bits == 8 else "s16le"
-            cmd = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error",
-                   "-f", fmt, "-ar", str(int(sample_rate)), "-ac", str(int(channels)), "-i", "pipe:0"]
+            import shutil
+            if shutil.which("paplay"):
+                fmt = "u8" if bits == 8 else "s16le"
+                cmd = ["paplay", "--raw", f"--format={fmt}", f"--rate={int(sample_rate)}", f"--channels={int(channels)}"]
+            else:
+                fmt = "u8" if bits == 8 else "s16le"
+                ch = "mono" if int(channels) == 1 else "stereo"
+                cmd = ["ffplay", "-nodisp", "-autoexit", "-loglevel", "error",
+                       "-f", fmt, "-ar", str(int(sample_rate)), "-ch_layout", ch, "-i", "pipe:0"]
             try:
                 proc = subprocess.Popen(cmd, stdin=subprocess.PIPE, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
                 self._linux_proc = proc

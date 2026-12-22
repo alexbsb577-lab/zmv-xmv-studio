@@ -32,8 +32,8 @@ class ZmvConverterApp:
         cpu_cnt = os.cpu_count() or 4
         jit_tag = "Numba JIT + GPU CUDA" if HAS_NUMBA else "Multi-CPU + GPU CUDA"
         self.root.title(f"ZMV / XMV Video Converter — ZX Spectrum 128K [{jit_tag}, {cpu_cnt} потоков] | Разработка: Alex B5 & Gemini | 2026 | Build 1.5.2612")
-        self.root.geometry("1120x715")
-        self.root.resizable(False, False)
+        self.root.geometry("1120x715" if os.name == "nt" else f"1150x{min(840, self.root.winfo_screenheight() - 60)}")
+        self.root.resizable(os.name == "nt", os.name == "nt")
 
         self.scr_idx, self.aud_idx = load_layout(BASE_DIR)
         self.video_path = tk.StringVar()
