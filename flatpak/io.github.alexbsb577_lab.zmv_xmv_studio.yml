@@ -12,6 +12,17 @@ finish-args:
   - --filesystem=host
 
 modules:
+  - name: tcl-tk-xft
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/lib
+      - cp -a usr/lib/libtcl* usr/lib/libtk* /app/lib/
+      - cp -a usr/lib/tcl8* usr/lib/tk8* /app/lib/
+      - chmod -R u+w /app/lib
+    sources:
+      - type: dir
+        path: app_tk
+
   - name: python-deps
     buildsystem: simple
     build-commands:
@@ -34,6 +45,9 @@ modules:
       - |
         cat << "EOF" > /app/bin/zmv-xmv-studio
         #!/bin/sh
+        export LD_LIBRARY_PATH="/app/lib:$LD_LIBRARY_PATH"
+        export TCL_LIBRARY="/app/lib/tcl8.6"
+        export TK_LIBRARY="/app/lib/tk8.6"
         exec python3 /app/share/zmv-xmv-studio/zmv_converter.py "$@"
         EOF
       - chmod 755 /app/bin/zmv-xmv-studio
