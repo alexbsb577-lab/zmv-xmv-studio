@@ -1,0 +1,6 @@
+pycache/
+*.py[cod]
+build-dir/
+.flatpak-builder/
+*.pkg.tar*
+*.flatpak
