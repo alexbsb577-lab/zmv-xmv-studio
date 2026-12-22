@@ -1,0 +1,15 @@
+УСТАНОВКА И ПУБЛИКАЦИЯ В ARCH LINUX / AUR:
+
+1. Локальная сборка и установка на любом ПК с Arch Linux / Manjaro / EndeavourOS:
+   cd Linux_AUR
+   makepkg -si
+
+   После этого:
+   - В меню приложений появится «ZMV / XMV Studio»;
+   - Двойной клик по любому файлу .xmv или .zmv в файловом менеджере откроет плеер;
+   - Команда запуска из терминала: zmv-xmv-studio
+
+2. Публикация в AUR (aur.archlinux.org):
+   - Загрузите содержимое папки Linux_AUR (включая подпапку src/) в Git-репозиторий AUR
+     (ssh://aur@aur.archlinux.org/zmv-xmv-studio.git);
+   - Перед push обновите контрольные суммы командой: updpkgsums && makepkg --printsrcinfo > .SRCINFO

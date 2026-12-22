@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ZMV / XMV Studio
+GenericName=ZX Spectrum Video Converter & Player
+Comment=Конвертер и проигрыватель видео .XMV / .ZMV для ZX Spectrum 128K
+Exec=/usr/bin/zmv-xmv-studio %f
+Icon=zmv-xmv-studio
+Terminal=false
+Categories=AudioVideo;Video;Player;
+MimeType=application/x-xmv;application/x-zmv;
+StartupWMClass=Tk

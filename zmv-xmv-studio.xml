@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mime-info xmlns="http://freedesktop.org">
+  <mime-type type="application/x-xmv">
+    <comment>ZX Spectrum XMV Movie</comment>
+    <magic priority="60">
+      <match type="string" offset="0" value="XMV1"/>
+    </magic>
+    <glob pattern="*.xmv"/>
+    <icon name="zmv-xmv-studio"/>
+  </mime-type>
+  <mime-type type="application/x-zmv">
+    <comment>ZX Spectrum ZMV Movie</comment>
+    <glob pattern="*.zmv"/>
+    <icon name="zmv-xmv-studio"/>
+  </mime-type>
+</mime-info>
