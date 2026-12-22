@@ -5,7 +5,7 @@
 ## Установка на Arch Linux / Manjaro / EndeavourOS
 
 ```bash
-git clone <URL_этого_репозитория>
+git clone https://github.com
 cd zmv-xmv-studio
 makepkg -si
 ```
