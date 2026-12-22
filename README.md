@@ -8,7 +8,7 @@
    - Конвертер видео (Numba JIT + Multi-CPU + FFmpeg) и плеер с полноэкранным режимом (`F` / двойной клик) и Drag-and-Drop.
    - Установка на Arch Linux / Manjaro / EndeavourOS:
      ```bash
-     git clone https://github.com
+     git clone https://github.com/alexbsb577-lab/zmv-xmv-studio.git
      cd zmv-xmv-studio
      makepkg -si
      ```
