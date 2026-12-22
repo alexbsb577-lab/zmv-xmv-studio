@@ -29,6 +29,8 @@ NO_WIN = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 class ZmvConverterApp:
     def __init__(self, root: tk.Tk):
         self.root = root
+        try: self.root.tk.call("encoding", "system", "utf-8")
+        except Exception: pass
         cpu_cnt = os.cpu_count() or 4
         jit_tag = "Numba JIT + GPU CUDA" if HAS_NUMBA else "Multi-CPU + GPU CUDA"
         self.root.title(f"ZMV / XMV Video Converter — ZX Spectrum 128K [{jit_tag}, {cpu_cnt} потоков] | Разработка: Alex B5 & Gemini | 2026 | Build 1.5.2612")
